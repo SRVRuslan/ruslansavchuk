@@ -17,7 +17,7 @@ export default {
   stripIntro: 'موقعك يشمل', strip1: 'تصميم عصري', strip2: 'تهيئة أساسية لمحركات البحث', strip3: 'وسائل التواصل', strip4: 'نموذج تواصل',
   workEyebrow: 'أعمال مختارة', workSide: 'كلام أقل. نتائج أكثر.',
   workHeading: 'أفكار مختلفة. العناية نفسها.', filterLabel: 'تصفية المشاريع', filterAll: 'الكل', filterWeb: 'المواقع', filterApp: 'التطبيقات',
-  concept: 'تصور تصميمي', website: 'موقع إلكتروني', application: 'تطبيق ويب', photoProjectBadge: 'مشروع منشور', photoProjectSubtitle: 'موقع مصورة في كالغاري', photoProjectLink: 'افتح موقع Kseniia Savchuk Photography في علامة تبويب جديدة',
+  concept: 'تصور تصميمي', website: 'موقع إلكتروني', application: 'تطبيق ويب', photoProjectBadge: 'مشروع منشور', photoProjectSubtitle: 'موقع استوديو تصوير في كالغاري', photoProjectLink: 'افتح موقع Grazia Photography في علامة تبويب جديدة',
   careCleanProjectSubtitle: 'موقع شركة تنظيف في كالغاري',
   careCleanProjectLink: 'افتح موقع Care & Clean Home في علامة تبويب جديدة',
   careCleanProjectAlt: 'الصفحة الرئيسية لشركة Care & Clean Home للتنظيف في كالغاري',

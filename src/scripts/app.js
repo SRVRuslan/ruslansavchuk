@@ -31,7 +31,7 @@ import { createContactVerification } from './contact-verification.js';
       stripIntro: 'У вашому сайті', strip1: 'Сучасний дизайн', strip2: 'Базове SEO', strip3: 'Соцмережі', strip4: 'Контактна форма',
       workEyebrow: 'ОБРАНІ РОБОТИ', workSide: 'Менше слів. Більше того, що можна побачити.',
       workHeading: 'Різні ідеї. Один підхід.', filterLabel: 'Фільтрувати проєкти', filterAll: 'Усі', filterWeb: 'Вебсайти', filterApp: 'Застосунки',
-      concept: 'Дизайн-концепт', website: 'Вебсайт', application: 'Вебзастосунок', photoProjectBadge: 'Реалізований проєкт', photoProjectSubtitle: 'Сайт фотографки з Калгарі', photoProjectLink: 'Відкрити сайт Kseniia Savchuk Photography у новій вкладці',
+      concept: 'Дизайн-концепт', website: 'Вебсайт', application: 'Вебзастосунок', photoProjectBadge: 'Реалізований проєкт', photoProjectSubtitle: 'Сайт фотостудії в Калгарі', photoProjectLink: 'Відкрити сайт Grazia Photography у новій вкладці',
       careCleanProjectSubtitle: 'Сайт клінінгової компанії в Калгарі',
       careCleanProjectLink: 'Відкрити сайт Care & Clean Home у новій вкладці',
       careCleanProjectAlt: 'Головна сторінка Care & Clean Home — клінінгової компанії в Калгарі',
@@ -115,7 +115,7 @@ import { createContactVerification } from './contact-verification.js';
       stripIntro: 'Your site includes', strip1: 'Modern design', strip2: 'Basic SEO', strip3: 'Social links', strip4: 'Contact form',
       workEyebrow: 'SELECTED WORK', workSide: 'Less talking. More showing.',
       workHeading: 'Different ideas. Same care.', filterLabel: 'Filter projects', filterAll: 'All work', filterWeb: 'Websites', filterApp: 'Web apps',
-      concept: 'Design concept', website: 'Website', application: 'Web application', photoProjectBadge: 'Launched project', photoProjectSubtitle: 'Calgary photographer website', photoProjectLink: 'Open the Kseniia Savchuk Photography website in a new tab',
+      concept: 'Design concept', website: 'Website', application: 'Web application', photoProjectBadge: 'Launched project', photoProjectSubtitle: 'Calgary photography studio website', photoProjectLink: 'Open the Grazia Photography website in a new tab',
       careCleanProjectSubtitle: 'Cleaning company website in Calgary',
       careCleanProjectLink: 'Open the Care & Clean Home website in a new tab',
       careCleanProjectAlt: 'Care & Clean Home homepage — a cleaning company in Calgary',
@@ -202,7 +202,7 @@ import { createContactVerification } from './contact-verification.js';
     workEyebrow: 'SÉLECTION DE PROJETS', workSide: 'Moins de mots. Plus de concret.',
     workHeading: 'Des idées variées. Une même approche.', filterLabel: 'Filtrer les projets', filterAll: 'Tous', filterWeb: 'Sites web', filterApp: 'Applications',
     concept: 'Concept de design', website: 'Site web', application: 'Application web',
-    photoProjectBadge: 'Projet réalisé', photoProjectSubtitle: 'Site d’une photographe à Calgary', photoProjectLink: 'Ouvrir le site Kseniia Savchuk Photography dans un nouvel onglet',
+    photoProjectBadge: 'Projet réalisé', photoProjectSubtitle: 'Site d’un studio photo à Calgary', photoProjectLink: 'Ouvrir le site Grazia Photography dans un nouvel onglet',
     careCleanProjectSubtitle: 'Site d’une entreprise de nettoyage à Calgary',
     careCleanProjectLink: 'Ouvrir le site Care & Clean Home dans un nouvel onglet',
     careCleanProjectAlt: 'Page d’accueil de Care & Clean Home — entreprise de nettoyage à Calgary',
@@ -375,7 +375,7 @@ import { createContactVerification } from './contact-verification.js';
       card.querySelector('.project-type').textContent = copy.type || translations[language][project.category === 'app' ? 'application' : 'website'];
       card.querySelector('img').alt = copy.alt || project.name;
       const link = card.querySelector('a.project-open');
-      card.querySelector('.concept-badge').textContent = translations[language][link ? 'photoProjectBadge' : 'concept'];
+      card.querySelector('.concept-badge').textContent = translations[language][link && project.status !== 'concept' ? 'photoProjectBadge' : 'concept'];
       if (link) link.setAttribute('aria-label', translations[language].openProjectSite.replace('{name}', project.name));
     });
   }
@@ -562,7 +562,7 @@ import { createContactVerification } from './contact-verification.js';
       control.dataset.project = project.id;
       control.setAttribute('aria-labelledby', `extra-${project.id}-title`);
     }
-    control.innerHTML = '<div class="project-art project-art-additional"><span class="concept-badge"></span><img width="800" height="570" loading="lazy" decoding="async" alt="" /><span class="project-open-icon" aria-hidden="true">↗</span></div><div class="project-info"><div><h3 dir="auto"></h3><p></p></div><span class="project-type"></span></div>';
+    control.innerHTML = '<span class="concept-badge"></span><div class="project-art project-art-additional"><img width="800" height="570" loading="lazy" decoding="async" alt="" /><span class="project-open-icon" aria-hidden="true">↗</span></div><div class="project-info"><div><h3 dir="auto"></h3><p></p></div><span class="project-type"></span></div>';
     control.querySelector('img').src = project.image;
     control.querySelector('h3').id = `extra-${project.id}-title`;
     card.append(control);

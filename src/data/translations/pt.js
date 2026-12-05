@@ -17,7 +17,7 @@ export default {
   stripIntro: 'O seu site inclui', strip1: 'Design moderno', strip2: 'SEO básico', strip3: 'Redes sociais', strip4: 'Formulário de contacto',
   workEyebrow: 'PROJETOS EM DESTAQUE', workSide: 'Menos palavras. Mais resultados.',
   workHeading: 'Ideias diferentes. O mesmo cuidado.', filterLabel: 'Filtrar projetos', filterAll: 'Todos', filterWeb: 'Sites', filterApp: 'Aplicações',
-  concept: 'Conceito de design', website: 'Site', application: 'Aplicação web', photoProjectBadge: 'Projeto publicado', photoProjectSubtitle: 'Site de uma fotógrafa em Calgary', photoProjectLink: 'Abrir o site de Kseniia Savchuk Photography num novo separador',
+  concept: 'Conceito de design', website: 'Site', application: 'Aplicação web', photoProjectBadge: 'Projeto publicado', photoProjectSubtitle: 'Site de um estúdio de fotografia em Calgary', photoProjectLink: 'Abrir o site de Grazia Photography num novo separador',
   careCleanProjectSubtitle: 'Site de uma empresa de limpeza em Calgary',
   careCleanProjectLink: 'Abrir o site da Care & Clean Home num novo separador',
   careCleanProjectAlt: 'Página inicial da Care & Clean Home, empresa de limpeza em Calgary',
