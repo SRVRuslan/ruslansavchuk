@@ -26,7 +26,7 @@ html { background: var(--paper); scrollbar-color: #56565c var(--paper); }
 .header.is-scrolled { background: rgb(8 13 21 / 97%); box-shadow: 0 8px 30px #0005, inset 0 -1px 0 #d9e5f008; }
 .header::after, .desktop-nav a::after { background: var(--accent); }
 .desktop-nav a::after { background: linear-gradient(90deg, #8092a8, #e3eaf3, #8092a8); }
-.logo-dot, .hero-spark, .small-cross, .mini-asterisk { color: var(--accent); }
+.logo-dot, .small-cross { color: var(--accent); }
 .language-switch { background: #101722; border-color: #8494a43b; }
 .language-switch button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
 .language-switch .language-toggle {
@@ -68,12 +68,8 @@ html { background: var(--paper); scrollbar-color: #56565c var(--paper); }
 .art-sticker { background: linear-gradient(135deg, #2c3643, #1b2430); border-color: #9eafc15c; box-shadow: 0 12px 24px #0005, inset 0 1px 0 #eef5ff1a; }
 .art-sticker > span { color: var(--accent); }
 .expertise-strip { background: #10161e; border-color: #8595ac2e; }
-.expertise-inner i { color: var(--accent); }
-.brand-spark { display: block; flex-shrink: 0; color: var(--accent); }
-.expertise-item > .brand-spark { display: none; }
 @media (max-width: 640px) {
   .expertise-item { display: flex; align-items: center; gap: 9px; }
-  .expertise-item > .brand-spark { display: block; width: 13px; height: 13px; }
 }
 .section-number, .service-index, .process-step > span:first-child { color: #9eacc0; }
 
@@ -82,7 +78,6 @@ html { background: var(--paper); scrollbar-color: #56565c var(--paper); }
 .project-filters button[aria-pressed=true] { background: linear-gradient(135deg, #2a3442, #1d2734); border-color: #9aabbe61; color: var(--titanium-bright); box-shadow: inset 0 1px 0 #eef4ff12; }
 .project-filters button:hover { background: #222e3d; color: var(--ink); }
 .project-art-forma { background: #1e1d1b; }
-.project-art-orbit { background: #17191f; }
 .project-art-bloom { background: #191e18; }
 .project-art::after { border-color: #c1cfe029; }
 .project-art > img { box-shadow: 0 20px 40px #0007; }
@@ -95,7 +90,6 @@ html { background: var(--paper); scrollbar-color: #56565c var(--paper); }
 .bloom-brand { color: #e3ebd9; }
 .bloom-tagline { color: #bac7ae; }
 .bloom-small { color: #a2b496; }
-.orbit-dot { color: #b7b6ed; }
 
 .services-section { background: #10151d; border-color: var(--line); }
 .service-card { background: linear-gradient(145deg, #202935, #151c26 65%); border-color: #96a7bc33; box-shadow: inset 0 1px 0 #e8f0fb0d; }

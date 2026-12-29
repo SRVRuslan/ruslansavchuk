@@ -30,7 +30,7 @@ for (const [language, dictionary, code] of [['Spanish', spanish, 'es'], ['German
 
   test(`${language} dynamic messages preserve their substitution placeholders`, () => {
     for (const [key, placeholders] of Object.entries({
-      namedIntroduction: ['name'], socialProfileLabel: ['name'], openProjectSite: ['name'], projectsShown: ['count', 'total'],
+      namedIntroduction: ['name'], socialProfileLabel: ['name'], openProjectSite: ['name'], openProjectDemo: ['name'], demoFrameTitle: ['name'], projectsShown: ['count', 'total'],
     })) {
       assert.deepEqual([...dictionary[key].matchAll(/\{(\w+)\}/g)].map(match => match[1]), placeholders, key);
     }

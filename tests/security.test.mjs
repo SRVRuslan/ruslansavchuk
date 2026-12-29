@@ -64,3 +64,29 @@ test('unexpected backend failures do not disclose internal details', async () =>
   assert.equal(response.status, 503);
   assert.doesNotMatch(await response.text(), /private provider/);
 });
+
+test('only the registered local demo documents allow same-origin framing', async () => {
+  const demoPolicy = "default-src 'none'; script-src 'self'; frame-ancestors 'self'";
+  const bindings = { ASSETS: { fetch: async () => new Response('<title>Demo</title>', {
+    headers: { 'Content-Type': 'text/html', 'Content-Security-Policy': demoPolicy },
+  }) } };
+  for (const path of ['/demos/forma/', '/demos/forma/index.html']) {
+    const response = await run(origin + path, undefined, bindings);
+    assert.equal(response.headers.get('X-Frame-Options'), 'SAMEORIGIN', path);
+    assert.equal(response.headers.get('Content-Security-Policy'), demoPolicy);
+    assert.equal(response.headers.get('X-Content-Type-Options'), 'nosniff');
+  }
+  for (const path of ['/', '/index.html', '/demos/other/', '/demos/forma-extra/', '/demos/forma/private.html', '/api/contact']) {
+    const response = await run(origin + path, undefined, bindings);
+    assert.equal(response.headers.get('X-Frame-Options'), 'DENY', path);
+  }
+});
+
+test('demo paths fail closed on errors, non-HTML content or missing embedding policy', async () => {
+  for (const [status, type, csp] of [[404, 'text/html', "frame-ancestors 'self'"], [200, 'application/json', "frame-ancestors 'self'"], [200, 'text/html', "frame-ancestors 'none'"], [200, 'text/html', '']]) {
+    const response = await run(`${origin}/demos/forma/`, undefined, { ASSETS: { fetch: async () => new Response('Demo', {
+      status, headers: { 'Content-Type': type, ...(csp ? { 'Content-Security-Policy': csp } : {}) },
+    }) } });
+    assert.equal(response.headers.get('X-Frame-Options'), 'DENY');
+  }
+});

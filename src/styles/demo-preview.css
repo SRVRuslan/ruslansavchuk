@@ -1,0 +1,53 @@
+.demo-dialog {
+  width: calc(100vw - 32px);
+  height: calc(100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #b5c3d02e;
+  border-radius: 18px;
+  background: #0e151e;
+  color: var(--ink);
+  box-shadow: 0 36px 120px #000b, inset 0 1px #ffffff0a;
+}
+.demo-dialog[open] { display: flex; flex-direction: column; }
+.demo-dialog::backdrop { background: #02060ce8; backdrop-filter: blur(8px); }
+.demo-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; border-bottom: 1px solid #b5c3d01c; }
+.demo-eyebrow { margin-bottom: 3px; color: var(--muted); font-size: 9px; letter-spacing: 1.6px; }
+.demo-heading h2 { font-size: 20px; line-height: 1.35; letter-spacing: -.6px; text-align: start; }
+.demo-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.demo-icon-button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #b5c3d02b; border-radius: 10px; background: #ffffff05; color: var(--titanium-bright, #e2e9f2); }
+.demo-icon-button svg { width: 20px; height: 20px; }
+.demo-icon-button:hover { background: #ffffff10; border-color: #b5c3d05c; }
+.demo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 24px; background: #ffffff02; }
+.demo-devices { display: flex; gap: 4px; padding: 4px; border: 1px solid #b5c3d01c; border-radius: 12px; background: #080d15; }
+.demo-devices button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 16px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; }
+.demo-devices svg { width: 18px; height: 18px; flex-shrink: 0; }
+.demo-devices button[aria-pressed=true] { border-color: #c2cfd24d; background: var(--metal-fill, linear-gradient(135deg, #d5e0e8, #93a1af)); color: var(--on-metal, #111820); box-shadow: inset 0 1px #ffffff5c; }
+.demo-devices button:hover:not([aria-pressed=true]) { background: #ffffff09; color: var(--ink); }
+.demo-dimensions { color: var(--muted); font: 11px ui-monospace, monospace; white-space: nowrap; }
+.demo-stage { position: relative; display: grid; place-items: center; flex: 1; min-height: 0; min-width: 0; overflow: hidden; padding: 24px; background: radial-gradient(ellipse at 50% 35%, #24303d55, transparent 70%), #070c13; }
+.demo-device { position: relative; overflow: hidden; background: #fff; border-radius: 8px; outline: 1px solid #b5c3d04d; box-shadow: 0 14px 50px #0008; }
+.demo-device[data-device=mobile] { border-radius: 15px; }
+.demo-device iframe { position: absolute; top: 0; left: 0; display: block; max-width: none; border: 0; background: #fff; transform-origin: top left; color-scheme: normal; }
+.demo-loading, .demo-error { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; background: #080d15f5; color: var(--muted); text-align: center; font-size: 13px; }
+.demo-error button { min-height: 44px; padding: 10px 20px; border: 1px solid #b5c3d04d; border-radius: 8px; background: #263241; color: var(--ink); }
+.demo-spinner { width: 26px; height: 26px; border: 2px solid #b5c3d02b; border-top-color: #cdd9e3; border-radius: 50%; animation: demo-spin .8s linear infinite; }
+.demo-hint { padding: 10px 24px; border-top: 1px solid #b5c3d01c; color: var(--muted); font-size: 10px; text-align: center; }
+@keyframes demo-spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) {
+  .demo-dialog { width: calc(100vw - 12px); height: calc(100dvh - 12px); border-radius: 13px; }
+  .demo-header { padding: 12px; gap: 8px; }
+  .demo-heading h2 { font-size: 17px; }
+  .demo-eyebrow { font-size: 8px; letter-spacing: 1px; }
+  .demo-actions { gap: 4px; }
+  .demo-toolbar { flex-direction: column; gap: 7px; padding: 10px 12px; }
+  .demo-devices { width: 100%; }
+  .demo-devices button { flex: 1; min-width: 0; padding-inline: 8px; gap: 5px; font-size: 10px; }
+  .demo-dimensions { font-size: 10px; }
+  .demo-stage { padding: 12px; }
+  .demo-hint { padding: 9px 12px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) { .demo-spinner { animation: none; } }

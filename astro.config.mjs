@@ -1,11 +1,13 @@
 import { defineConfig } from 'astro/config';
 import config from './src/data/config.js';
 import securityHeaders from './build/security-headers.mjs';
+import localRoofingDemo from './build/local-roofing-demo.mjs';
 
 export default defineConfig({
   site: config.siteUrl,
   output: 'static',
   integrations: [securityHeaders()],
+  vite: { plugins: [localRoofingDemo()] },
   security: {
     csp: {
       scriptDirective: { resources: [
@@ -21,7 +23,7 @@ export default defineConfig({
         "img-src 'self' data: https://photo.ruslan-savchuk-dev-ca.workers.dev",
         "font-src 'self'", "connect-src 'self' https://challenges.cloudflare.com https://cloudflareinsights.com",
         "worker-src 'self'",
-        'frame-src https://challenges.cloudflare.com', "manifest-src 'self'", 'upgrade-insecure-requests',
+        "frame-src 'self' https://challenges.cloudflare.com https://roofing.ruslan-savchuk-dev-ca.workers.dev https://photo.ruslan-savchuk-dev-ca.workers.dev", "manifest-src 'self'", 'upgrade-insecure-requests',
       ],
     },
   },

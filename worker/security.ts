@@ -2,7 +2,12 @@
 export function secureResponse(response: Response, request: Request): Response {
   const headers = new Headers(response.headers);
   headers.set('X-Content-Type-Options', 'nosniff');
-  headers.set('X-Frame-Options', 'DENY');
+  const demoPaths = new Set(['/demos/forma/', '/demos/forma/index.html']);
+  const sameOriginDemo = response.status === 200
+    && demoPaths.has(new URL(request.url).pathname)
+    && (headers.get('Content-Type') || '').includes('text/html')
+    && /(?:^|;)\s*frame-ancestors\s+'self'\s*(?:;|$)/.test(headers.get('Content-Security-Policy') || '');
+  headers.set('X-Frame-Options', sameOriginDemo ? 'SAMEORIGIN' : 'DENY');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=(), browsing-topics=()');
   headers.set('Cross-Origin-Opener-Policy', 'same-origin');

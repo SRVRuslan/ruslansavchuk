@@ -24,7 +24,6 @@ html[dir=rtl] .hero-copy h1 {
   line-height: 1.6;
   letter-spacing: normal;
 }
-html[dir=rtl] .hero-spark { right: auto; left: 0; top: -26px; }
 html[dir=rtl] .hero-globe { right: auto; left: 0; }
 html[dir=rtl] .hero-description { font-size: 15px; }
 html[dir=rtl] :is(h2, h3) { line-height: 1.65; }

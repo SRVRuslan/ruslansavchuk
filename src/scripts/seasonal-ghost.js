@@ -2,7 +2,7 @@ const ghost = document.querySelector('[data-halloween-ghost]');
 
 if (ghost?.animate) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const obstacles = 'header, nav, a, button, input, textarea, select, label, summary, code, pre, .art-sticker, .preview-window, .code-window, .contact-form, .project-card, .about-visual, .pumpkin, .hero-spark';
+  const obstacles = 'header, nav, a, button, input, textarea, select, label, summary, code, pre, .art-sticker, .preview-window, .code-window, .contact-form, .project-card, .about-visual, .pumpkin';
   let timer;
   let animation;
   let lastPosition;

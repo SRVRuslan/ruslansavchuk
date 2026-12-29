@@ -1,0 +1,31 @@
+---
+import ConceptLayout from '../../layouts/ConceptLayout.astro';
+import '../../styles/forma-demo.css';
+const projects = [
+  { name: 'The Quiet House', type: 'Residential · Concept 01', description: 'A warm, light-filled home shaped around everyday rituals. Natural materials, a sheltered courtyard and quiet transitions make room for slower living.', variant: '' },
+  { name: 'Courtyard Living', type: 'Interiors · Concept 02', description: 'A study in light and proportion. A curved passage connects intimate spaces, while muted earth tones bring a sense of continuity.', variant: 'f-scene-warm' },
+  { name: 'Studio No. 03', type: 'Workspace · Concept 03', description: 'A calm place to think and create. Flexible spaces, tactile surfaces and generous daylight support the rhythm of a small creative studio.', variant: 'f-scene-soft' },
+];
+---
+<ConceptLayout title="FORMA®" concept="forma">
+  <header class="f-header f-shell">
+    <a href="#top" class="f-brand">FORMA<sup>®</sup></a>
+    <button class="concept-menu" type="button" data-concept-menu aria-expanded="false" aria-controls="forma-nav" aria-label="Open menu"><span data-menu-symbol aria-hidden="true">☰</span></button>
+    <nav id="forma-nav" data-concept-nav aria-label="Studio navigation"><a href="#studio">The studio</a><a href="#work">Selected work</a><a href="#approach">Our approach</a><a href="#contact" class="f-contact-link">Let’s talk <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="f-hero f-shell">
+      <div class="f-hero-copy"><p class="f-kicker">ARCHITECTURE &amp; INTERIORS</p><h1>Spaces<br />for living.<br /><em>Room to feel.</em></h1><p class="f-lead">Thoughtful places.<br />Lasting impressions.</p><a href="#work" class="f-link">Explore our work <span aria-hidden="true">↗</span></a></div>
+      <div class="f-scene"><svg viewBox="298 81 477 433" role="img" aria-label="A sunlit architectural space with an arched passage and natural materials"><image href="/assets/forma.svg" width="800" height="570" /></svg><span class="f-scene-label">A STUDY IN LIGHT &amp; FORM</span></div>
+      <div class="f-hero-note"><span>FORM FOLLOWS FEELING.</span><span>01 — 03</span></div>
+    </section>
+    <section class="f-intro f-shell" id="studio"><p class="f-kicker">THE STUDIO</p><h2>Good spaces start<br />with <em>good listening.</em></h2><p>We explore how places make us feel. Through simple forms, honest materials and a careful relationship with light, we imagine spaces that belong to the people who use them.</p></section>
+    <section class="f-work f-shell" id="work"><div class="f-section-heading"><p class="f-kicker">SELECTED WORK</p><span>Three ideas. A considered approach.</span></div><div class="f-projects">{projects.map((project, i) => <button type="button" class="f-project" data-forma-project={i} aria-label={`Explore ${project.name}`}><div class={`f-scene ${project.variant}`}><svg viewBox="298 81 477 433" aria-hidden="true"><image href="/assets/forma.svg" width="800" height="570" /></svg></div><div class="f-project-title"><h3>{project.name}</h3><span aria-hidden="true">↗</span></div><p>{project.type}</p></button>)}</div></section>
+    <section class="f-approach" id="approach"><div class="f-shell"><p class="f-kicker">OUR APPROACH</p><h2>Less noise.<br /><em>More meaning.</em></h2><div class="f-steps"><article><span>01 / LISTEN</span><h3>Start with people.</h3><p>Understand the small details that make your everyday life yours.</p></article><article><span>02 / EXPLORE</span><h3>Find the essence.</h3><p>Bring proportion, texture and natural light into a clear, considered direction.</p></article><article><span>03 / REFINE</span><h3>Make it feel right.</h3><p>Work through each detail until the whole space feels quietly connected.</p></article></div></div></section>
+    <section class="f-contact f-shell" id="contact"><div><p class="f-kicker">A NEW BEGINNING</p><h2>Let’s make<br /><em>room for you.</em></h2><p>Tell us about a place you’re imagining.</p></div><form id="forma-contact"><label>Your name<input name="name" autocomplete="name" required /></label><label>Email address<input name="email" type="email" autocomplete="email" required /></label><label>A little about your project<textarea name="message" rows="3" required></textarea></label><button type="submit" class="f-submit">Start a conversation <span aria-hidden="true">↗</span></button><p class="f-form-status" role="status"></p></form></section>
+  </main>
+  <footer class="f-footer f-shell"><a class="f-brand" href="#top">FORMA<sup>®</sup></a><p>Architecture &amp; interiors · Design concept</p><a href="#top">Back to top ↑</a></footer>
+  <dialog class="f-project-dialog" aria-labelledby="forma-project-title"><button type="button" class="f-dialog-close" aria-label="Close project">×</button><div class="f-scene"><svg viewBox="298 81 477 433" aria-hidden="true"><image href="/assets/forma.svg" width="800" height="570" /></svg></div><div class="f-dialog-copy"><p class="f-kicker" id="forma-project-type"></p><h2 id="forma-project-title"></h2><p id="forma-project-description"></p><button type="button" class="f-link" id="forma-project-contact">Imagine something similar ↗</button></div></dialog>
+  <script type="application/json" id="forma-project-data" set:html={JSON.stringify(projects).replace(/</g, "\\u003c")} />
+  <script>import '../../scripts/forma-demo.js';</script>
+</ConceptLayout>

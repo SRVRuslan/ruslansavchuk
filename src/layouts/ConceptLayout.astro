@@ -1,0 +1,19 @@
+---
+import '../styles/concept-base.css';
+const { title, concept } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="An interactive design concept from Ruslan Savchuk’s portfolio." />
+    <link rel="icon" href="/assets/rs-favicon-v4-32.png" />
+    <title>{title} — interactive design concept</title>
+  </head>
+  <body data-concept={concept} id="top">
+    <slot />
+    <script>import '../scripts/concept-menu.js';</script>
+  </body>
+</html>

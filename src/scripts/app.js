@@ -1,5 +1,6 @@
 import config from '../data/config.js';
 import projectSettings from '../data/projects.js';
+import { demoProjects } from '../data/demo-projects.js';
 import spanish from '../data/translations/es.js';
 import german from '../data/translations/de.js';
 import portuguese from '../data/translations/pt.js';
@@ -8,6 +9,7 @@ import polish from '../data/translations/pl.js';
 import arabic from '../data/translations/ar.js';
 import { detectBrowserLanguage, resolveInitialLanguage } from './language-preference.js';
 import { createContactVerification } from './contact-verification.js';
+import { createDemoPreview } from './demo-preview.js';
 
 (() => {
   'use strict';
@@ -39,11 +41,24 @@ import { createContactVerification } from './contact-verification.js';
       mechanicalProjectLink: 'Відкрити сайт 17 Mechanical у новій вкладці',
       mechanicalProjectAlt: 'Головна сторінка 17 Mechanical — компанії з опалення, вентиляції та кондиціонування в Калгарі',
       roofingProjectSubtitle: 'Сайт покрівельної компанії в Калгарі',
-      roofingProjectLink: 'Відкрити сайт Peakline Roofing у новій вкладці',
+      roofingProjectLink: 'Переглянути демо Peakline Roofing',
+    demoEyebrow: "ІНТЕРАКТИВНЕ ДЕМО",
+    demoDevices: "Розмір екрана для перегляду",
+    demoDesktop: "ПК",
+    demoTablet: "Планшет",
+    demoMobile: "Телефон",
+    demoClose: "Закрити демо",
+    demoReload: "Перезавантажити демо",
+    demoLoading: "Завантажуємо демо…",
+    demoUnavailable: "Не вдалося завантажити демо. Спробуйте ще раз.",
+    demoRetry: "Спробувати ще раз",
+    demoHint: "Виберіть екран і прокручуйте демо всередині вікна.",
+    demoFrameTitle: "{name} — інтерактивне демо",
+    openProjectDemo: "Переглянути демо {name}",
       roofingProjectAlt: 'Головна сторінка Peakline Roofing — покрівельної компанії в Калгарі',
       roofingArt: 'Створено для Альберти.<br />Створено надовго.',
-      formaSubtitle: 'Простір для гарної архітектури', orbitSubtitle: 'Фінанси, в яких усе зрозуміло', bloomSubtitle: 'Онлайн-магазин із живим характером',
-      formaAlt: 'Концепт сайту архітектурної студії FORMA', orbitAlt: 'Концепт фінансової панелі Orbit', bloomAlt: 'Концепт магазину кімнатних рослин Bloom',
+      formaSubtitle: 'Простір для гарної архітектури', bloomSubtitle: 'Онлайн-магазин із живим характером',
+      formaAlt: 'Концепт сайту архітектурної студії FORMA', bloomAlt: 'Концепт магазину кімнатних рослин Bloom',
       bloomArt: 'Трохи природи.<br />Багато життя.',
       conceptNote: 'Реалізовані проєкти й авторські концепти, що демонструють мій підхід до дизайну. Місце для ваших майбутніх історій успіху.',
       servicesEyebrow: 'ЧИМ МОЖУ ДОПОМОГТИ', servicesHeading: 'Ваша мета.<br />Правильне рішення.',
@@ -92,8 +107,6 @@ import { createContactVerification } from './contact-verification.js';
       openProjectSite: 'Відкрити сайт {name} у новій вкладці', homeLabel: 'На головну',
       formaDescription: 'Візуальна концепція сайту архітектурної студії. Спокійна палітра, виразна типографіка та великі зображення створюють простір, у якому головне — архітектура. Структура об’єднує знайомство зі студією, її підхід та вибрані роботи.',
       formaFocus: 'Артдирекція, типографіка, структура', formaType: 'Сайт архітектурної студії',
-      orbitDescription: 'Концепція фінансового кабінету, який допомагає бачити загальну картину. Графіки, баланс і останні операції зібрано в єдиній системі з чіткою ієрархією. Темна палітра та м’які акценти підтримують фокус на важливому.',
-      orbitFocus: 'Інтерфейс, візуалізація даних, UX', orbitType: 'Фінансова панель',
       bloomDescription: 'Концепція магазину кімнатних рослин із теплим природним настроєм. Великі картки товарів, прості категорії та спокійні кольори допомагають зосередитися на виборі. Візуальна мова поєднує редакційну типографіку та ботанічну графіку.',
       bloomFocus: 'Каталог, картки товарів, візуальний стиль', bloomType: 'Інтернет-магазин рослин',
     },
@@ -123,11 +136,24 @@ import { createContactVerification } from './contact-verification.js';
       mechanicalProjectLink: 'Open the 17 Mechanical website in a new tab',
       mechanicalProjectAlt: '17 Mechanical homepage — a heating, ventilation and air conditioning company in Calgary',
       roofingProjectSubtitle: 'Roofing company website in Calgary',
-      roofingProjectLink: 'Open the Peakline Roofing website in a new tab',
+      roofingProjectLink: 'Preview the Peakline Roofing demo',
+    demoEyebrow: "INTERACTIVE DEMO",
+    demoDevices: "Preview screen size",
+    demoDesktop: "Desktop",
+    demoTablet: "Tablet",
+    demoMobile: "Mobile",
+    demoClose: "Close demo",
+    demoReload: "Reload demo",
+    demoLoading: "Loading demo…",
+    demoUnavailable: "The demo could not load. Please try again.",
+    demoRetry: "Try again",
+    demoHint: "Choose a screen and scroll inside the demo.",
+    demoFrameTitle: "{name} — interactive demo",
+    openProjectDemo: "Preview the {name} demo",
       roofingProjectAlt: 'Peakline Roofing homepage — a roofing company in Calgary',
       roofingArt: 'Built for Alberta.<br />Built to last.',
-      formaSubtitle: 'A space for good architecture', orbitSubtitle: 'Making sense of your finances', bloomSubtitle: 'An online store with a little more life',
-      formaAlt: 'FORMA architecture studio website concept', orbitAlt: 'Orbit finance dashboard concept', bloomAlt: 'Bloom houseplant store concept',
+      formaSubtitle: 'A space for good architecture', bloomSubtitle: 'An online store with a little more life',
+      formaAlt: 'FORMA architecture studio website concept', bloomAlt: 'Bloom houseplant store concept',
       bloomArt: 'A little nature.<br />A lot of life.',
       conceptNote: 'Launched projects and original concepts that show my approach to design. Making room for your next success story.',
       servicesEyebrow: 'WHAT I CAN HELP WITH', servicesHeading: 'Your ambition.<br />The right solution.',
@@ -176,8 +202,6 @@ import { createContactVerification } from './contact-verification.js';
       openProjectSite: 'Open the {name} website in a new tab', homeLabel: 'Back to home',
       formaDescription: 'A visual concept for an architecture studio. A calm palette, expressive typography, and generous imagery create a space where the architecture takes center stage. The structure introduces the studio, its philosophy, and a selection of projects.',
       formaFocus: 'Art direction, typography, structure', formaType: 'Architecture studio website',
-      orbitDescription: 'A finance dashboard concept designed to help you see the bigger picture. Charts, balances, and recent transactions come together in a coherent system with a clear hierarchy. A dark palette and gentle accents keep the focus where it matters.',
-      orbitFocus: 'Interface, data visualization, UX', orbitType: 'Finance dashboard',
       bloomDescription: 'A houseplant store concept with a warm, natural feel. Generous product cards, simple categories, and calm colors make browsing feel effortless. The visual language brings together editorial typography and botanical illustrations.',
       bloomFocus: 'Catalog, product cards, visual identity', bloomType: 'Online plant store',
     },
@@ -210,11 +234,24 @@ import { createContactVerification } from './contact-verification.js';
     mechanicalProjectLink: 'Ouvrir le site 17 Mechanical dans un nouvel onglet',
     mechanicalProjectAlt: 'Page d’accueil de 17 Mechanical — entreprise de chauffage, ventilation et climatisation à Calgary',
     roofingProjectSubtitle: 'Site d’une entreprise de toiture à Calgary',
-    roofingProjectLink: 'Ouvrir le site Peakline Roofing dans un nouvel onglet',
+    roofingProjectLink: 'Voir la démo de Peakline Roofing',
+    demoEyebrow: "DÉMO INTERACTIVE",
+    demoDevices: "Taille de l’écran de prévisualisation",
+    demoDesktop: "Ordinateur",
+    demoTablet: "Tablette",
+    demoMobile: "Mobile",
+    demoClose: "Fermer la démo",
+    demoReload: "Recharger la démo",
+    demoLoading: "Chargement de la démo…",
+    demoUnavailable: "Impossible de charger la démo. Veuillez réessayer.",
+    demoRetry: "Réessayer",
+    demoHint: "Choisissez un écran et faites défiler la démo dans cette fenêtre.",
+    demoFrameTitle: "{name} — démo interactive",
+    openProjectDemo: "Voir la démo de {name}",
     roofingProjectAlt: 'Page d’accueil de Peakline Roofing — entreprise de toiture à Calgary',
     roofingArt: 'Conçu pour l’Alberta.<br />Conçu pour durer.',
-    formaSubtitle: 'Un espace dédié à l’architecture', orbitSubtitle: 'Vos finances en toute clarté', bloomSubtitle: 'Une boutique en ligne pleine de vie',
-    formaAlt: 'Concept de site du studio d’architecture FORMA', orbitAlt: 'Concept du tableau de bord financier Orbit', bloomAlt: 'Concept de la boutique de plantes d’intérieur Bloom',
+    formaSubtitle: 'Un espace dédié à l’architecture', bloomSubtitle: 'Une boutique en ligne pleine de vie',
+    formaAlt: 'Concept de site du studio d’architecture FORMA', bloomAlt: 'Concept de la boutique de plantes d’intérieur Bloom',
     bloomArt: 'Un peu de nature.<br />Beaucoup de vie.',
     conceptNote: 'Des projets réalisés et des concepts originaux qui illustrent mon approche du design. Une place pour vos prochaines réussites.',
     servicesEyebrow: 'COMMENT JE PEUX VOUS AIDER', servicesHeading: 'Votre objectif.<br />La bonne solution.',
@@ -263,8 +300,6 @@ import { createContactVerification } from './contact-verification.js';
     openProjectSite: 'Ouvrir le site {name} dans un nouvel onglet', homeLabel: 'Retour à l’accueil',
     formaDescription: 'Un concept visuel pour un studio d’architecture. Une palette douce, une typographie expressive et de grandes images créent un espace où l’architecture est au premier plan. La structure présente le studio, sa philosophie et une sélection de projets.',
     formaFocus: 'Direction artistique, typographie, structure', formaType: 'Site de studio d’architecture',
-    orbitDescription: 'Un concept de tableau de bord financier pour garder une vue d’ensemble. Graphiques, soldes et dernières transactions sont réunis dans une interface cohérente à la hiérarchie claire. Une palette sombre et des accents discrets permettent de se concentrer sur l’essentiel.',
-    orbitFocus: 'Interface, visualisation des données, UX', orbitType: 'Tableau de bord financier',
     bloomDescription: 'Un concept de boutique de plantes d’intérieur à l’ambiance chaleureuse et naturelle. De grandes fiches produits, des catégories simples et des couleurs douces facilitent le choix. Le style visuel associe une typographie éditoriale à des illustrations botaniques.',
     bloomFocus: 'Catalogue, fiches produits, identité visuelle', bloomType: 'Boutique de plantes en ligne',
   };
@@ -299,7 +334,8 @@ import { createContactVerification } from './contact-verification.js';
   const form = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   const dialog = document.getElementById('project-dialog');
-  const projectNames = { forma: 'FORMA®', orbit: 'orbit.', bloom: 'Bloom' };
+  const demoPreview = createDemoPreview();
+  const projectNames = { forma: 'FORMA®', bloom: 'Bloom' };
   const projectGrid = document.getElementById('projects-grid');
   const projectPagination = document.getElementById('projects-pagination');
   const moreProjectsButton = document.getElementById('projects-more');
@@ -377,11 +413,16 @@ import { createContactVerification } from './contact-verification.js';
       const link = card.querySelector('a.project-open');
       card.querySelector('.concept-badge').textContent = translations[language][link && project.status !== 'concept' ? 'photoProjectBadge' : 'concept'];
       if (link) link.setAttribute('aria-label', translations[language].openProjectSite.replace('{name}', project.name));
+      const demo = card.querySelector('[data-demo]');
+      if (demo) demo.setAttribute('aria-label', translations[language].openProjectDemo.replace('{name}', project.name));
     });
   }
 
   function updateVisibleProjects() {
     const cards = [...projectGrid.querySelectorAll('.project-card')];
+    document.querySelectorAll('[data-filter]').forEach(button => {
+      button.hidden = button.dataset.filter !== 'all' && !cards.some(card => card.dataset.category === button.dataset.filter);
+    });
     const matching = cards.filter(card => projectFilter === 'all' || card.dataset.category === projectFilter);
     const visible = new Set(matching.slice(0, visibleProjectLimit));
     cards.forEach(card => { card.hidden = !visible.has(card); });
@@ -452,6 +493,7 @@ import { createContactVerification } from './contact-verification.js';
     updateAdditionalProjects();
     updateVisibleProjects();
     updateProject();
+    demoPreview.updateLanguage(dictionary);
   }
 
   document.querySelectorAll('[data-brand]').forEach(element => {
@@ -551,9 +593,15 @@ import { createContactVerification } from './contact-verification.js';
     card.className = 'project-card project-card-additional';
     card.dataset.category = project.category === 'app' ? 'app' : 'website';
     card.hidden = true;
-    const control = document.createElement(websiteUrl ? 'a' : 'button');
+    const hasDemo = typeof project.demo === 'string' && Object.hasOwn(demoProjects, project.demo);
+    const control = document.createElement(websiteUrl && !hasDemo ? 'a' : 'button');
     control.className = 'project-open';
-    if (websiteUrl) {
+    if (hasDemo) {
+      control.type = 'button';
+      control.dataset.demo = project.demo;
+      control.setAttribute('aria-haspopup', 'dialog');
+      control.setAttribute('aria-controls', 'demo-dialog');
+    } else if (websiteUrl) {
       control.href = websiteUrl;
       control.target = '_blank';
       control.rel = 'noopener noreferrer';
